@@ -1,0 +1,408 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AutoClicker" Width="480" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Bg}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Foreground="{DynamicResource Ink}"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Bg" Color="#15181C"/>
+    <SolidColorBrush x:Key="Field" Color="#20252B"/>
+    <SolidColorBrush x:Key="FieldHi" Color="#2B3139"/>
+    <SolidColorBrush x:Key="Line" Color="#39414B"/>
+    <SolidColorBrush x:Key="Ink" Color="#EDF0F3"/>
+    <SolidColorBrush x:Key="Muted" Color="#A3AEBA"/>
+    <SolidColorBrush x:Key="Go" Color="#FFB931"/>
+    <SolidColorBrush x:Key="GoInk" Color="#1D1503"/>
+    <SolidColorBrush x:Key="Rec" Color="#FF6B5E"/>
+
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="-3" RadiusX="8" RadiusY="8" Stroke="{StaticResource Ink}" StrokeThickness="1.5"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="H" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Margin" Value="0,16,0,6"/>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource Field}"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Ink}"/>
+      <Setter Property="SelectionBrush" Value="{StaticResource Go}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Padding" Value="8,0"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="6">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Go}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="B" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Big" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+      <Setter Property="Height" Value="56"/>
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI"/>
+      <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Escolha em segmentos -->
+    <Style x:Key="Seg" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" Background="Transparent" CornerRadius="5" Margin="2">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource Line}"/>
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="SegBox" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Field}"/>
+      <Setter Property="CornerRadius" Value="7"/>
+    </Style>
+
+    <Style x:Key="Tab" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="0,10">
+              <ContentPresenter HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Go}"/>
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource FieldHi}"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Opacity" Value="0.88"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="B" Property="Opacity" Value="0.7"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="B" Property="Opacity" Value="0.4"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Main" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{StaticResource Go}"/>
+      <Setter Property="Foreground" Value="{StaticResource GoInk}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="48"/>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Border Width="18" Height="18" CornerRadius="4" Background="{StaticResource Field}"
+                      BorderBrush="{StaticResource Line}" BorderThickness="1">
+                <Path x:Name="V" Data="M3,8 L7,12 L13,4" Stroke="{StaticResource Go}" StrokeThickness="2" Visibility="Hidden"/>
+              </Border>
+              <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="V" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="MinWidth" Value="10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border Background="{StaticResource Line}" CornerRadius="3" Margin="2,3"/>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="B" Background="Transparent" CornerRadius="5" Padding="8,5" Margin="2,1">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource FieldHi}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource Line}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <StackPanel Margin="20,6,20,16">
+    <UniformGrid Columns="2">
+      <RadioButton x:Name="TabClick" GroupName="tab" Style="{StaticResource Tab}" Content="Clique automático" IsChecked="True"/>
+      <RadioButton x:Name="TabMacro" GroupName="tab" Style="{StaticResource Tab}" Content="Gravar movimento"/>
+    </UniformGrid>
+
+    <!-- CLIQUE AUTOMÁTICO -->
+    <StackPanel x:Name="PanelClick">
+      <TextBlock Style="{StaticResource H}" Text="Tempo entre um clique e outro"/>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBox x:Name="Min" Style="{StaticResource Big}" MaxLength="3" Text="0" AutomationProperties.Name="Minutos"/>
+          <TextBlock Text="minutos" HorizontalAlignment="Center" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBox x:Name="Sec" Style="{StaticResource Big}" MaxLength="4" Text="0" AutomationProperties.Name="Segundos"/>
+          <TextBlock Text="segundos" HorizontalAlignment="Center" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="4">
+          <TextBox x:Name="Ms" Style="{StaticResource Big}" MaxLength="5" Text="100" AutomationProperties.Name="Milissegundos"/>
+          <TextBlock Text="milissegundos" HorizontalAlignment="Center" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="Rate" Margin="0,8,0,0" HorizontalAlignment="Center"/>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="3*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Style="{StaticResource H}" Text="Botão do mouse"/>
+          <Border Style="{StaticResource SegBox}">
+            <UniformGrid Columns="3">
+              <RadioButton x:Name="BtnL" GroupName="btn" Style="{StaticResource Seg}" Content="Esquerdo" IsChecked="True"/>
+              <RadioButton x:Name="BtnR" GroupName="btn" Style="{StaticResource Seg}" Content="Direito"/>
+              <RadioButton x:Name="BtnM" GroupName="btn" Style="{StaticResource Seg}" Content="Meio"/>
+            </UniformGrid>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Style="{StaticResource H}" Text="Tipo de clique"/>
+          <Border Style="{StaticResource SegBox}">
+            <UniformGrid Columns="2">
+              <RadioButton x:Name="Single" GroupName="kind" Style="{StaticResource Seg}" Content="Simples" IsChecked="True"/>
+              <RadioButton x:Name="Dbl" GroupName="kind" Style="{StaticResource Seg}" Content="Duplo"/>
+            </UniformGrid>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <TextBlock Style="{StaticResource H}" Text="Onde clicar"/>
+      <Border Style="{StaticResource SegBox}">
+        <UniformGrid Columns="2">
+          <RadioButton x:Name="PosCursor" GroupName="pos" Style="{StaticResource Seg}" Content="Onde o mouse estiver" IsChecked="True"/>
+          <RadioButton x:Name="PosFixed" GroupName="pos" Style="{StaticResource Seg}" Content="Sempre no mesmo ponto"/>
+        </UniformGrid>
+      </Border>
+      <DockPanel x:Name="FixedRow" Margin="0,8,0,0" Visibility="Collapsed">
+        <Button x:Name="Pick" DockPanel.Dock="Right" Content="Escolher ponto"/>
+        <TextBlock x:Name="PointText" VerticalAlignment="Center" Text="Nenhum ponto escolhido"/>
+      </DockPanel>
+
+      <TextBlock Style="{StaticResource H}" Text="Quantas vezes"/>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition Width="90"/>
+        </Grid.ColumnDefinitions>
+        <Border Style="{StaticResource SegBox}">
+          <UniformGrid Columns="2">
+            <RadioButton x:Name="Forever" GroupName="rep" Style="{StaticResource Seg}" Content="Até eu parar" IsChecked="True"/>
+            <RadioButton x:Name="Times" GroupName="rep" Style="{StaticResource Seg}" Content="Quantidade"/>
+          </UniformGrid>
+        </Border>
+        <TextBox x:Name="Count" Grid.Column="2" Text="100" MaxLength="7" TextAlignment="Center" IsEnabled="False" AutomationProperties.Name="Quantidade de cliques"/>
+      </Grid>
+
+      <Button x:Name="Click" Style="{StaticResource Main}" Margin="0,20,0,0"/>
+    </StackPanel>
+
+    <!-- GRAVAR MOVIMENTO -->
+    <StackPanel x:Name="PanelMacro" Visibility="Collapsed">
+      <Border Background="{StaticResource Field}" CornerRadius="7" Height="150" Margin="0,14,0,0" ClipToBounds="True">
+        <Grid>
+          <Canvas x:Name="Preview" Margin="12"/>
+          <TextBlock x:Name="Empty" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="28,0"
+                     Foreground="{StaticResource Muted}" LineHeight="20"/>
+        </Grid>
+      </Border>
+      <TextBlock x:Name="Info" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{StaticResource Muted}"/>
+
+      <DockPanel Margin="0,10,0,6">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="Import" Content="Importar" Height="26" Padding="9,0" Margin="0,0,6,0"/>
+          <Button x:Name="Export" Content="Salvar cópia" Height="26" Padding="9,0" Margin="0,0,6,0"/>
+          <Button x:Name="Folder" Content="Abrir pasta" Height="26" Padding="9,0"/>
+        </StackPanel>
+        <TextBlock Text="Minhas gravações" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+      </DockPanel>
+      <Border Style="{StaticResource SegBox}"><ListBox x:Name="List" Height="92" Background="Transparent" Foreground="{StaticResource Ink}" BorderThickness="0"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Minhas gravações"/></Border>
+      <Grid Margin="0,8,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="MacroName" MaxLength="60" AutomationProperties.Name="Nome da gravação"/>
+        <Button x:Name="Rename" Grid.Column="2" Content="Salvar nome"/>
+        <Button x:Name="Delete" Grid.Column="4" Content="Excluir"/>
+      </Grid>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="150"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Style="{StaticResource H}" Text="Velocidade"/>
+          <Border Style="{StaticResource SegBox}">
+            <UniformGrid Columns="4">
+              <RadioButton x:Name="Sp05" GroupName="sp" Style="{StaticResource Seg}" Content="0,5×"/>
+              <RadioButton x:Name="Sp1" GroupName="sp" Style="{StaticResource Seg}" Content="1×" IsChecked="True"/>
+              <RadioButton x:Name="Sp15" GroupName="sp" Style="{StaticResource Seg}" Content="1,5×"/>
+              <RadioButton x:Name="Sp2" GroupName="sp" Style="{StaticResource Seg}" Content="2×"/>
+            </UniformGrid>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Style="{StaticResource H}" Text="Pausa ao repetir (s | ms)"/>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="PauseSec" Text="0" MaxLength="5" TextAlignment="Center" AutomationProperties.Name="Pausa em segundos"/>
+            <TextBox x:Name="PauseMs" Grid.Column="2" Text="500" MaxLength="5" TextAlignment="Center" AutomationProperties.Name="Pausa em milissegundos"/>
+          </Grid>
+        </StackPanel>
+      </Grid>
+
+      <TextBlock Style="{StaticResource H}" Text="Quantas vezes"/>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition Width="90"/>
+        </Grid.ColumnDefinitions>
+        <Border Style="{StaticResource SegBox}">
+          <UniformGrid Columns="2">
+            <RadioButton x:Name="MForever" GroupName="mrep" Style="{StaticResource Seg}" Content="Até eu parar" IsChecked="True"/>
+            <RadioButton x:Name="MTimes" GroupName="mrep" Style="{StaticResource Seg}" Content="Quantidade"/>
+          </UniformGrid>
+        </Border>
+        <TextBox x:Name="MCount" Grid.Column="2" Text="10" MaxLength="7" TextAlignment="Center" IsEnabled="False" AutomationProperties.Name="Quantidade de repetições"/>
+      </Grid>
+
+      <Grid Margin="0,20,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="Record" Style="{StaticResource Main}" Background="{StaticResource Rec}"/>
+        <Button x:Name="Play" Grid.Column="2" Style="{StaticResource Main}"/>
+      </Grid>
+    </StackPanel>
+
+    <!-- RODAPÉ -->
+    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+      <Ellipse x:Name="Dot" Width="9" Height="9" Fill="{StaticResource Line}" VerticalAlignment="Top" Margin="0,5,9,0"/>
+      <TextBlock x:Name="Status" Text="Parado" TextWrapping="Wrap" Width="416" MinHeight="18"/>
+    </StackPanel>
+    <Border Height="1" Background="{StaticResource FieldHi}" Margin="0,12"/>
+    <DockPanel>
+      <CheckBox x:Name="Top" DockPanel.Dock="Right" Content="Sempre visível" IsChecked="True" VerticalAlignment="Center"/>
+      <WrapPanel>
+        <TextBlock Text="Atalhos" VerticalAlignment="Center" Foreground="{StaticResource Muted}" Margin="0,0,10,0"/>
+        <Button x:Name="Key0" Height="28" Padding="9,0" Margin="0,0,6,0"/>
+        <Button x:Name="Key1" Height="28" Padding="9,0" Margin="0,0,6,0"/>
+        <Button x:Name="Key2" Height="28" Padding="9,0"/>
+      </WrapPanel>
+    </DockPanel>
+  </StackPanel>
+</Window>

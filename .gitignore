@@ -1,0 +1,8 @@
+# Gerado por codigo\compilar.bat
+*.exe
+
+# Dados pessoais e locais
+gravacoes/
+config.txt
+*.macro
+.claude/
